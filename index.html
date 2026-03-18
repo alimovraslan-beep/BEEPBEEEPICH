@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Lamp</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; }
+        .lamp { width: 100px; height: 100px; border-radius: 50%; margin: 20px auto; }
+        .control-bar { display: flex; justify-content: center; margin-top: 20px; }
+        .control-bar button, .control-bar input { margin: 0 10px; }
+    </style>
+</head>
+<body>
+    <h1>Interactive Lamp</h1>
+    <div id="lamp" class="lamp" style="background-color: yellow;"></div>
+    <div class="control-bar">
+        <button id="mute">Mute</button>
+        <input type="range" id="brightness" min="0" max="100" value="100">
+    </div>
+
+    <script>
+        const lamp = document.getElementById('lamp');
+        const muteButton = document.getElementById('mute');
+        const brightnessControl = document.getElementById('brightness');
+        let isMuted = false;
+
+        muteButton.addEventListener('click', () => {
+            isMuted = !isMuted;
+            lamp.style.backgroundColor = isMuted ? 'gray' : 'yellow';
+        });
+
+        brightnessControl.addEventListener('input', (event) => {
+            const brightness = event.target.value;
+            lamp.style.opacity = brightness / 100;
+        });
+    </script>
+</body>
+</html>
